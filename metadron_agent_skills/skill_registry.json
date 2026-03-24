@@ -1,0 +1,17 @@
+{
+  "registry_version": "1.0.0",
+  "last_updated": "2026-03-24",
+  "source_repos": {
+    "claude_cookbooks": "axel-009/claude-cookbooks",
+    "metadron_capital": "axel-009/metadron-capital"
+  },
+  "skills": [
+    {"id": "financial-statements", "name": "Analyzing Financial Statements", "source": "claude-cookbooks", "status": "integrated"},
+    {"id": "financial-models", "name": "Creating Financial Models", "source": "claude-cookbooks", "status": "integrated"},
+    {"id": "brand-guidelines", "name": "Applying Brand Guidelines", "source": "claude-cookbooks", "status": "available"},
+    {"id": "sector-analysis", "name": "GICS Sector Analysis", "source": "metadron-capital", "status": "active"},
+    {"id": "signal-generation", "name": "Multi-Signal Generation", "source": "metadron-capital", "status": "active"},
+    {"id": "risk-management", "name": "Portfolio Risk Management", "source": "metadron-capital", "status": "active"}
+  ],
+  "agent_targets": ["sector_bots", "research_bots", "investor_personas", "gics_sector_agents", "paul_orchestrator", "dynamic_agent_factory"]
+}
