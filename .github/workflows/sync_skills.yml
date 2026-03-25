@@ -1,0 +1,29 @@
+name: Weekly Skill Sync
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+jobs:
+  sync-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout Cookbooks
+        uses: actions/checkout@v4
+        with:
+          repository: axel-009/claude-cookbooks
+          path: cookbooks-source
+          token: ${{ secrets.REPO_ACCESS_TOKEN }}
+      - name: Sync skill files
+        run: |
+          cp -r cookbooks-source/skills/skill_utils.py cookbook_skills/
+          cp -r cookbooks-source/skills/file_utils.py cookbook_skills/
+      - name: Commit changes
+        run: |
+          git config user.name 'Metadron Skill Bot'
+          git config user.email 'skills@metadron.capital'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Weekly skill sync from Claude Cookbooks'
+          git push
